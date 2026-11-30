@@ -2,18 +2,16 @@ import json
 import requests
 
 
-# Slide 6: Basic requests pattern (reading response.text)
 def basic_request():
     url = "https://pokeapi.co/api/v2/pokemon/pikachu"
     result = requests.get(url)
     if result.status_code == 200:
         contents = result.text
-        print(contents[:300], "...")  # Truncated for readability in class
+        print(contents[:500], "...")  # Truncated for readability in class
     else:
         print("Error:", result.status_code)
 
 
-# Slide 7: Working requests program (decoding JSON & navigating dicts/lists)
 def working_json_request():
     url = "https://pokeapi.co/api/v2/pokemon/pikachu"
     result = requests.get(url)
@@ -25,7 +23,6 @@ def working_json_request():
         print("Request failed:", result.status_code)
 
 
-# Slide 11: Making GET requests with params and headers
 def get_with_params_and_headers():
     # Simple GET
     res = requests.get("https://pokeapi.co/api/v2/pokemon/pikachu")
@@ -48,7 +45,6 @@ def get_with_params_and_headers():
         print("Species name:", res.json()["name"])
 
 
-# Slide 15: Checking response status codes
 def check_status_codes():
     url = "https://pokeapi.co/api/v2/pokemon/pikachu"
     res = requests.get(url)
@@ -61,7 +57,6 @@ def check_status_codes():
         print(f"Request failed: {res.status_code}")
 
 
-# Slide 17: Handling request & status errors
 def handle_request_errors():
     url = "https://pokeapi.co/api/v2/pokemon/missingno"
     res = requests.get(url)
@@ -77,7 +72,6 @@ def handle_request_errors():
         print(f"Unexpected status code: {res.status_code}")
 
 
-# Slide 20: Using JSON in Python (res.json, json.loads, json.dumps)
 def using_json_in_python():
     # 1. From an API response
     res = requests.get("https://pokeapi.co/api/v2/pokemon/pikachu")
@@ -95,7 +89,6 @@ def using_json_in_python():
     print("From json.dumps:\n" + json_str)
 
 
-# Slide 22: Direct chained PokéAPI requests (fetch species lore & evolution URL)
 def fetch_species_info(species_url):
     res = requests.get(species_url)
     if res.status_code != 200:
@@ -113,7 +106,6 @@ def fetch_species_info(species_url):
     }
 
 
-# Slide 23: Recursive tree traversal for evolution chain
 def extract_evolution_names(chain_node):
     names = [chain_node["species"]["name"]]
     for next_node in chain_node["evolves_to"]:
@@ -121,7 +113,6 @@ def extract_evolution_names(chain_node):
     return names
 
 
-# Slides 22 & 23: Full chained request demo (/pokemon -> species -> evolution_chain)
 def chained_requests_and_evolutions(pokemon_name="pikachu"):
     res = requests.get(f"https://pokeapi.co/api/v2/pokemon/{pokemon_name}")
     if res.status_code != 200:
@@ -143,8 +134,8 @@ def chained_requests_and_evolutions(pokemon_name="pikachu"):
 
 # Uncomment the example you want to show during class:
 
-# basic_request()
-working_json_request()
+basic_request()
+# working_json_request()
 # get_with_params_and_headers()
 # check_status_codes()
 # handle_request_errors()
