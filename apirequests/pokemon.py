@@ -46,7 +46,7 @@ def get_with_params_and_headers():
 
 
 def check_status_codes():
-    url = "https://pokeapi.co/api/v2/pokemon/pikachu"
+    url = "https://pokeapi.co/api/v2/pokemon/pikachuz"
     res = requests.get(url)
     if res.status_code == 200:
         data = res.json()
@@ -133,12 +133,12 @@ def chained_requests_and_evolutions(pokemon_name="pikachu"):
 
 
 # Uncomment the example you want to show during class:
-
-basic_request()
+# print(json.dumps({"Hello":True, "World": None}))
+# basic_request()
 # working_json_request()
 # get_with_params_and_headers()
 # check_status_codes()
 # handle_request_errors()
 # using_json_in_python()
-# chained_requests_and_evolutions("pikachu")
-# chained_requests_and_evolutions("eevee")
+#chained_requests_and_evolutions("pikachu")
+chained_requests_and_evolutions("eevee")
