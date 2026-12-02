@@ -6,43 +6,18 @@ from matplotlib import pyplot as plt
 # 1. Explore image color (Modes & getpixel)
 # ==========================================
 
-def display_image_and_mode(image_file):
+def display_image_mode(image_file, convert_to=None):
     with Image.open(image_file) as image:
-        print(image.filename)
-        print(f"Mode: {image.mode}")
+        print(f"{image.filename} - Original mode: {image.mode}")
+        if convert_to is not None:
+            image = image.convert(convert_to)
+            print(f"Converted mode: {image.mode}")
+
         plt.axis("off")
         if image.mode == "L":
             plt.imshow(image, cmap="gray")
         else:
             plt.imshow(image)
-        plt.show()
-
-
-def display_all_rainbow_modes():
-    rainbow_variants = [
-        "images/rainbow.png",
-        "images/grayscale_rainbow.png",
-        "images/semi_transparent_rainbow.png",
-    ]
-    for variant in rainbow_variants:
-        display_image_and_mode(variant)
-
-
-def convert_mode_and_display(image_file):
-    with Image.open(image_file) as image:
-        # Display original image and mode
-        print(f"Original mode: {image.mode}")
-        plt.axis("off")
-        plt.imshow(image)
-        plt.show()
-
-        # Convert image to grayscale ("L")
-        grayscale_image = image.convert("L")
-
-        # Display converted image and mode
-        print(f"Converted mode: {grayscale_image.mode}")
-        plt.axis("off")
-        plt.imshow(grayscale_image, cmap="gray")
         plt.show()
 
 
@@ -202,9 +177,11 @@ def adjust_blue_brightness(image_file, brightness_factor):
 # Uncomment the example you want to present during class:
 
 # 1. Explore image color
-display_pixel_color("images/rgb.png")
-# display_all_rainbow_modes()
-# convert_mode_and_display("images/computers.png")
+# display_pixel_color("images/rgb.png")
+# display_image_mode("images/rainbow.png")                      # RGB
+# display_image_mode("images/rainbow.png", convert_to="L")      # Convert RGB -> L (grayscale)
+# display_image_mode("images/semi_transparent_rainbow.png")     # RGBA
+# display_image_mode("images/computers.png", convert_to="L")    # Convert computers -> grayscale
 
 # 2. Find average and dominant colors
 # average_color = find_average_color("images/rainbow.png")
@@ -219,5 +196,5 @@ display_pixel_color("images/rgb.png")
 # create_canvas_and_draw("RGBA", (3, 3))
 # draw_frame_over_image("images/rainbow.png", (255, 255, 0), 10)
 # paste_frame_around_image("images/rainbow.png", (189, 164, 159), 30)
-# adjust_blue_brightness("images/computers.png", 2)
-# adjust_blue_brightness("images/computers.png", 0.5)
+#adjust_blue_brightness("images/computers.png", 2)
+#adjust_blue_brightness("images/computers.png", 0.5)
