@@ -166,28 +166,28 @@ def resize_to_new_width(image_file, new_width):
 # Uncomment the example you want to present during class:
 
 # 1. Open and display images
-#display_image_properties("images/rainbow.png")
-#display_image("images/rainbow.png", show_axes=True)  # Show pixel coordinates first!
-#display_image("images/rainbow.png")
+# display_image_properties("images/rainbow.png")
+# display_image("images/rainbow.png", show_axes=True)  # Show pixel coordinates first!
+# display_image("images/rainbow.png")
 
 # 2. Rotate and save images
-#rotate_image_basic("images/rainbow.png", 45)
-#rotate_image_expand("images/rainbow.png", 90)
+# rotate_image_basic("images/rainbow.png", 45)
+#rotate_image_expand("images/rainbow.png", 45)
 
-# rotated_file = rotate_and_save_image("images/rainbow.png", 10)
-# display_image(rotated_file)
+#rotated_file = rotate_and_save_image("images/rainbow.png", 10)
+#display_image(rotated_file)
 
 # 3. Crop images
 # crop_top_left_quarter("images/rainbow.png")
-# cropped_px_file = crop_image_by_pixels("images/rainbow.png", 200)
-# display_image(cropped_px_file, show_axes=True)
+#cropped_px_file = crop_image_by_pixels("images/rainbow.png", 200)
+#display_image(cropped_px_file, show_axes=True)
 
 # cropped_pct_file = crop_image_by_percentage("images/rainbow.png", 50)
-# display_image(cropped_pct_file, show_axes=True)
+#display_image(cropped_pct_file, show_axes=True)
 
 # 4. Resize images
-# resized_factor_file = resize_image_by_factor("images/rainbow.png", 2)
-# display_image(resized_factor_file, show_axes=True)
+#resized_factor_file = resize_image_by_factor("images/rainbow.png", 0.5)
+#display_image(resized_factor_file, show_axes=True)
 
-# resized_width_file = resize_to_new_width("images/rainbow.png", 200)
-# display_image(resized_width_file, show_axes=True)
+resized_width_file = resize_to_new_width("images/rainbow.png", 200)
+display_image(resized_width_file, show_axes=True)
